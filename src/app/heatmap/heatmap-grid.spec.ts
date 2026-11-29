@@ -53,7 +53,7 @@ describe('buildHeatRows', () => {
     const cell = buildHeatRows(trained, 'typed')[6].cells[7];
 
     expect(cell.untested).toBe(false);
-    expect(cell.text).toBe('2.0');
+    expect(cell.text).toBe('2,0');
     expect(cell.color).not.toBe('');
     expect(cell.title).toContain('7 × 8 = 56');
     expect(cell.title).toContain('Försök: 2');
@@ -72,8 +72,8 @@ describe('buildHeatRows', () => {
       trained.record(7, 8, true, 3000);
       trained.record(7, 8, true, 900, 'swipe');
 
-      expect(buildHeatRows(trained, 'typed')[6].cells[7].text).toBe('3.0');
-      expect(buildHeatRows(trained, 'swipe')[6].cells[7].text).toBe('0.9');
+      expect(buildHeatRows(trained, 'typed')[6].cells[7].text).toBe('3,0');
+      expect(buildHeatRows(trained, 'swipe')[6].cells[7].text).toBe('0,9');
     });
 
     it('lämnar den kanal som inte övats otestad', async () => {

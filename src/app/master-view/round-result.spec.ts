@@ -32,16 +32,16 @@ describe('buildRoundResult', () => {
     );
 
     expect(result.correct).toBe('2/3');
-    expect(result.avgTime).toBe('2.0s');
-    expect(result.bestTime).toBe('1.0s');
+    expect(result.avgTime).toBe('2,0\u00a0s');
+    expect(result.bestTime).toBe('1,0\u00a0s');
   });
 
   it('säger noll när ingenting gick rätt', () => {
     const result = buildRoundResult([wrong(9000)], THRESHOLDS, false);
 
     expect(result.correct).toBe('0/1');
-    expect(result.avgTime).toBe('0.0s');
-    expect(result.bestTime).toBe('0.0s');
+    expect(result.avgTime).toBe('0,0\u00a0s');
+    expect(result.bestTime).toBe('0,0\u00a0s');
   });
 
   it('tål en runda utan svar alls', () => {
@@ -61,7 +61,7 @@ describe('buildRoundResult', () => {
       const [row] = buildRoundResult([answer({ timeMs: 1500 })], THRESHOLDS, false).breakdown;
 
       expect(row.text).toBe('✓ 7 × 8 = 56');
-      expect(row.time).toBe('1.5s');
+      expect(row.time).toBe('1,5\u00a0s');
       expect(row.penalty).toBe('');
     });
 

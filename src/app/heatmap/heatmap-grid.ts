@@ -9,6 +9,7 @@ import { MAX_FACTOR, MIN_FACTOR } from '../facts/fact-catalog';
 import { ChannelStat } from '../services/progress-store';
 import { timeColor } from '../services/time-color';
 import { Channel, Thresholds } from '../training/training-engine';
+import { decimal, seconds } from '../shared/numbers';
 
 export interface HeatCell {
   text: string;
@@ -78,7 +79,7 @@ function cell(
     };
   }
   return {
-    text: average.toFixed(1),
+    text: decimal(average),
     color: timeColor(average, fast, slow),
     title: title(row, col, stat, average),
     mirrored: false,
@@ -94,7 +95,7 @@ function title(row: number, col: number, stat: ChannelStat, average: number): st
   const accuracy = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
   return [
     `${row} × ${col} = ${row * col}`,
-    `Snitt (senaste ${stat.times.length}): ${average.toFixed(1)}s`,
+    `Snitt (senaste ${stat.times.length}): ${seconds(average)}`,
     `Rätt: ${accuracy}%`,
     `Försök: ${stat.total}`,
   ].join('\n');

@@ -13,6 +13,7 @@ import {
   buildRound,
 } from './levels';
 import { Answer, BreakdownRow, buildRoundResult } from './round-result';
+import { decimal, seconds } from '../shared/numbers';
 
 /** Skärmarna inom Mästaren. Att slå ihop den med Sveps vore frestande men
  *  skulle ge en typ som tillåter 'calibration' där. */
@@ -105,12 +106,12 @@ export class MasterViewComponent implements OnDestroy {
   }
 
   get calibratedTimeDisplay(): string {
-    return this.thresholds.fast.toFixed(1) + 's';
+    return seconds(this.thresholds.fast);
   }
 
   get baselineDisplay(): string {
     const { baseline } = this.thresholds;
-    return baseline === null ? '—' : `${baseline.toFixed(1)}s`;
+    return baseline === null ? '—' : seconds(baseline);
   }
 
   selectLevel(level: Level): void {
@@ -305,7 +306,7 @@ export class MasterViewComponent implements OnDestroy {
     clearInterval(this.timerHandle);
     this.timerHandle = setInterval(() => {
       if (this.isAnswering) {
-        this.timerDisplay = ((Date.now() - this.questionStartTime) / 1000).toFixed(1);
+        this.timerDisplay = decimal((Date.now() - this.questionStartTime) / 1000);
       }
     }, 100);
   }

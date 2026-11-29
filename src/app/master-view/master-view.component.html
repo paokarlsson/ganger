@@ -60,7 +60,7 @@
             (input)="onAnswerInput()" (keydown.enter)="checkAnswer()" />
         </div>
 
-        <div class="timer">⏱ <span>{{ timerDisplay }}</span>s</div>
+        <div class="timer">⏱ <span>{{ timerDisplay }}</span>&nbsp;s</div>
         <div class="feedback" [class.correct-feedback]="feedbackKind === 'correct'"
           [class.wrong-feedback]="feedbackKind === 'wrong'">{{ feedbackText }}</div>
         <div class="streak-indicator" [class.visible]="streakVisible">

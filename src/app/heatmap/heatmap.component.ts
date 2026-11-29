@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, inject } from '@angular/core';
 import { Channel, TrainingEngine } from '../training/training-engine';
 import { HeatRow, buildHeatRows } from './heatmap-grid';
+import { seconds } from '../shared/numbers';
 
 interface ChannelTab {
   channel: Channel;
@@ -77,7 +78,7 @@ export class HeatmapComponent implements OnInit {
   /** Takten kanalens färger utgår från, som text. */
   get baselineDisplay(): string {
     const { baseline } = this.engine.thresholdsFor(this.channel);
-    return baseline === null ? '—' : `${baseline.toFixed(1)}s`;
+    return baseline === null ? '—' : seconds(baseline);
   }
 
   /** Kolumnrubrikerna, som också är radrubrikerna. */
