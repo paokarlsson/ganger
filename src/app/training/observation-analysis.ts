@@ -21,6 +21,7 @@ import { FACTS } from '../facts/fact-catalog';
 import { Observation } from '../services/observation-log';
 import { ProgressDocument } from '../services/progress-store';
 import { median } from '../shared/statistics';
+import { decimal } from '../shared/numbers';
 
 /**
  * Hur många par som minst måste stå kvar på brädet för att ett löst par ska
@@ -362,7 +363,7 @@ export function formatReport(report: ObservationReport): string {
   lines.push(`Tal sedda: ${report.factsSeen} av ${report.factsTotal}.`);
   if (report.span) {
     const days = (report.span.to - report.span.from) / 86_400_000;
-    lines.push(`Insamlat över ${days.toFixed(1)} dygn.`);
+    lines.push(`Insamlat över ${decimal(days)} dygn.`);
   }
 
   lines.push('');

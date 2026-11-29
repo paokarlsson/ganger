@@ -7,6 +7,7 @@
  */
 import { timeColor } from '../services/time-color';
 import { mean } from '../shared/statistics';
+import { seconds } from '../shared/numbers';
 
 /** Ett besvarat tal i rundan. */
 export interface Answer {
@@ -77,6 +78,3 @@ function breakdownRow(answer: Answer, thresholds: { fast: number; slow: number }
   };
 }
 
-function seconds(value: number): string {
-  return value.toFixed(1) + 's';
-}
