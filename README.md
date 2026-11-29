@@ -282,6 +282,8 @@ All of it is cleared by the **Nollställ** button on the heat map screen, and by
 | `src/app/services/progress-export.ts` | Gets the log and the progress off the device |
 | `src/app/services/time-color.ts` | The green-to-red scale both heat maps colour a time with |
 | `docs/plan.md` | What is decided, what is open, and which constants are guesses |
+| `src/icons/`, `src/favicon.ico` | The icon — a *Svep* card with a times sign — as SVG and the PNGs rendered from it |
+| `src/manifest.webmanifest`, `src/sw.js` | What makes the app installable, and the service worker that lets it start offline |
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) and runs on
 Angular 22. Building it needs Node 22.22.3 or later (24 LTS is what CI and
@@ -349,6 +351,16 @@ Two targets share the same build:
   `node_modules` and `.angular/cache`, both bind-mounted, end up owned by you
   rather than root. `npm install` is a fast no-op once dependencies are
   already installed.
+
+## Installing as an app
+
+The app can be installed from the browser (*Add to Home Screen* on a tablet).
+`src/manifest.webmanifest` names it and points at the icons, and `src/sw.js`
+is a hand-written service worker, registered from `main.ts` in production
+builds only: network first, cache as the fallback, so the app is always fresh
+online and still starts offline. Everything in the manifest and the worker is
+relative, which is what lets the same build run under `/ganger/` on Pages.
+Bump the cache name in `sw.js` if its precache list changes shape.
 
 ## Running unit tests
 
